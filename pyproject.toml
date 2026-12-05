@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgar-pit"
+version = "0.1.0"
+description = "Zero-lookahead point-in-time SEC EDGAR & XBRL data-hygiene toolkit: Rule 13(a)(4) rollover causality, PIT Exhibit 21 subsidiary graphs, 424B5 debt-vs-dilution classification, split-invariant market caps, and US-GAAP/IFRS 16 cash-flow normalization."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Gregory Meade", email = "greg@biwada.com"}]
+keywords = ["sec", "edgar", "xbrl", "point-in-time", "quant", "finance", "lookahead-bias", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = ["tzdata>=2024.1; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+edgar-pit = "edgar_pit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gmeade01/edgar-pit"
+Repository = "https://github.com/gmeade01/edgar-pit"
+Issues = "https://github.com/gmeade01/edgar-pit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
